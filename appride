@@ -1,0 +1,133 @@
+// ===============================
+// Riders2Meet – FULL MVP PROJECT
+// Stack: Expo + React Native + Google Maps
+// ===============================
+
+// ---------- 1. INSTALLATION ----------
+// REQUIREMENTS:
+// - Node.js LTS
+// - Android phone OR Android Studio Emulator
+
+// Install Expo CLI
+// npm install -g expo-cli
+
+// Create project
+// npx create-expo-app riders2meet
+// cd riders2meet
+
+// Install dependencies
+// npx expo install react-native-maps
+// npx expo install @react-navigation/native
+// npx expo install @react-navigation/bottom-tabs
+// npx expo install react-native-screens react-native-safe-area-context
+
+// ---------- 2. FILE STRUCTURE ----------
+// riders2meet/
+// ├── App.js
+// ├── assets/
+// │   └── helmet.png
+// └── screens/
+//     ├── HomeScreen.js
+//     ├── CreateRideScreen.js
+//     └── ProfileScreen.js
+
+// ---------- 3. App.js ----------
+import React from 'react';
+import { NavigationContainer } from '@react-navigation/native';
+import { createBottomTabNavigator } from '@react-navigation/bottom-tabs';
+import HomeScreen from './screens/HomeScreen';
+import CreateRideScreen from './screens/CreateRideScreen';
+import ProfileScreen from './screens/ProfileScreen';
+
+const Tab = createBottomTabNavigator();
+
+export default function App() {
+  return (
+    <NavigationContainer>
+      <Tab.Navigator screenOptions={{ headerShown: false }}>
+        <Tab.Screen name="Home" component={HomeScreen} />
+        <Tab.Screen name="Create Ride" component={CreateRideScreen} />
+        <Tab.Screen name="Profile" component={ProfileScreen} />
+      </Tab.Navigator>
+    </NavigationContainer>
+  );
+}
+
+// ---------- 4. HomeScreen.js ----------
+import React from 'react';
+import MapView, { Marker } from 'react-native-maps';
+
+export default function HomeScreen() {
+  return (
+    <MapView
+      style={{ flex: 1 }}
+      initialRegion={{
+        latitude: 36.1699,
+        longitude: -115.1398,
+        latitudeDelta: 0.35,
+        longitudeDelta: 0.35,
+      }}
+    >
+      <Marker coordinate={{ latitude: 36.1343, longitude: -115.4270 }} title="Red Rock Canyon Ride" />
+      <Marker coordinate={{ latitude: 36.0156, longitude: -114.7377 }} title="Hoover Dam Ride" />
+      <Marker coordinate={{ latitude: 36.4473, longitude: -114.5168 }} title="Valley of Fire Ride" />
+      <Marker coordinate={{ latitude: 36.0840, longitude: -115.1722 }} title="Strip Night Ride" />
+    </MapView>
+  );
+}
+
+// ---------- 5. CreateRideScreen.js ----------
+import React from 'react';
+import { View, Text } from 'react-native';
+
+export default function CreateRideScreen() {
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <Text>Create Ride (Next Phase)</Text>
+    </View>
+  );
+}
+
+// ---------- 6. ProfileScreen.js ----------
+import React from 'react';
+import { View, Text } from 'react-native';
+
+export default function ProfileScreen() {
+  return (
+    <View style={{ flex: 1, justifyContent: 'center', alignItems: 'center' }}>
+      <Text>Rider Profile</Text>
+    </View>
+  );
+}
+
+// ---------- 7. GOOGLE MAPS KEY ----------
+// Create Google Maps API Key
+// Enable: Maps SDK for Android
+
+// app.json:
+// {
+//   "expo": {
+//     "android": {
+//       "config": {
+//         "googleMaps": {
+//           "apiKey": "YOUR_GOOGLE_MAPS_API_KEY"
+//         }
+//       }
+//     }
+//   }
+// }
+
+// ---------- 8. BUILD APK (FAST) ----------
+// Login to Expo
+// npx expo login
+
+// Build APK
+// npx expo build:android
+
+// Choose: APK
+// Wait ~10 minutes
+
+// Expo gives DOWNLOAD LINK
+// Install on Android phone
+
+// ---------- DONE ----------
